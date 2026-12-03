@@ -32,6 +32,10 @@ export default defineConfig({
       testMatch: 'modules/admincms/tests/index.spec.ts',
     },
     {
+      name: 'caches',
+      testMatch: 'modules/caches/tests/index.spec.ts',
+    },
+    {
       name: 'contacts setup',
       testMatch: 'modules/contacts/tests/setup.spec.ts',
     },

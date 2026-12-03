@@ -1,0 +1,10 @@
+---
+dynamic_cache:
+  key: "{{ context.params.run }}"
+  expire: 60
+---
+{% comment %}
+  Fixture for modules/caches/tests/index.spec.ts. A key and a positive expire: cached for 60 seconds.
+  The test requests it twice with the same ?run= value: the same output = served from the cache.
+{% endcomment %}
+<p>Rendered: <span data-test="rendered">{{ context.params.run }}:{{ 24 | random_string }}</span></p>

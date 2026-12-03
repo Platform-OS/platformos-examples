@@ -1,0 +1,25 @@
+{% comment %}
+  Fixture for modules/caches/tests/index.spec.ts: one cache tag per expire value. Each block prints
+  <run>:<random string>; the test requests the page twice with the same ?run= value and compares each block:
+  the same output = served from the cache. The run id is part of every key, so an entry left by an earlier
+  run never answers.
+{% endcomment %}
+{%- assign run = context.params.run -%}
+{%- assign prefix = 'cache-tests/tag/' | append: run -%}
+{%- assign key_number = prefix | append: '/number' -%}
+{%- assign key_numeric_string = prefix | append: '/numeric-string' -%}
+{%- assign key_default = prefix | append: '/default' -%}
+{%- assign key_short = prefix | append: '/short' -%}
+{%- assign key_zero = prefix | append: '/zero' -%}
+{%- assign key_negative = prefix | append: '/negative' -%}
+{%- assign key_false = prefix | append: '/false' -%}
+{%- assign key_not_a_number = prefix | append: '/not-a-number' -%}
+
+<p>expire: 60 (cached): <span data-test="number">{% cache key_number, expire: 60 %}{{ run }}:{{ 24 | random_string }}{% endcache %}</span></p>
+<p>expire: '60' (cached): <span data-test="numeric-string">{% cache key_numeric_string, expire: '60' %}{{ run }}:{{ 24 | random_string }}{% endcache %}</span></p>
+<p>no expire (cached for the platform default): <span data-test="default">{% cache key_default %}{{ run }}:{{ 24 | random_string }}{% endcache %}</span></p>
+<p>expire: 5 (cached for 5 seconds): <span data-test="short">{% cache key_short, expire: 5 %}{{ run }}:{{ 24 | random_string }}{% endcache %}</span></p>
+<p>expire: 0 (not cached): <span data-test="zero">{% cache key_zero, expire: 0 %}{{ run }}:{{ 24 | random_string }}{% endcache %}</span></p>
+<p>expire: -60 (not cached): <span data-test="negative">{% cache key_negative, expire: -60 %}{{ run }}:{{ 24 | random_string }}{% endcache %}</span></p>
+<p>expire: false (not cached): <span data-test="false">{% cache key_false, expire: false %}{{ run }}:{{ 24 | random_string }}{% endcache %}</span></p>
+<p>expire: '30s' (not a number, not cached): <span data-test="not-a-number">{% cache key_not_a_number, expire: '30s' %}{{ run }}:{{ 24 | random_string }}{% endcache %}</span></p>

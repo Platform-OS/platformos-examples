@@ -77,6 +77,14 @@ pipeline {
     }
 
   }
+
+  // The platform pipelines start this job (tools/end-user-test-suite, after each release-candidate,
+  // release-candidate-ps and production build), so a failure would otherwise only show in Jenkins.
+  post {
+    failure {
+      slackSend color: 'danger', message: "platformos-examples failed against ${params.TARGET_URL}: ${env.BUILD_URL}"
+    }
+  }
 }
 
 def podTemplate(arch) {
